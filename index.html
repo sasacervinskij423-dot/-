@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotorHub 2026</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+body{
+  background:#0b0f1a;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* LOADER */
+#loader{
+  position:fixed;
+  inset:0;
+  background:#0b0f1a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:9999;
+}
+.spinner{
+  width:60px;height:60px;
+  border:5px solid #333;
+  border-top:5px solid #7c3aed;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{100%{transform:rotate(360deg);}}
+
+/* HEADER */
+header{
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(255,255,255,0.03);
+  backdrop-filter:blur(10px);
+  position:sticky;
+  top:0;
+}
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#7c3aed,#22d3ee);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+nav a{
+  color:#fff;
+  margin:0 10px;
+  text-decoration:none;
+  opacity:0.8;
+  transition:0.3s;
+}
+nav a:hover{opacity:1;color:#22d3ee}
+
+/* HERO */
+.hero{
+  height:90vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background:radial-gradient(circle at top,#1b1f3a,#0b0f1a);
+  padding:20px;
+}
+.hero h1{
+  font-size:50px;
+  background:linear-gradient(90deg,#7c3aed,#22d3ee,#f97316);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero p{margin-top:15px;opacity:0.8}
+
+.btn{
+  margin-top:25px;
+  padding:12px 25px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  background:linear-gradient(90deg,#7c3aed,#22d3ee);
+  color:white;
+  transition:0.3s;
+}
+.btn:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px #7c3aed;
+}
+
+/* SECTIONS */
+section{
+  padding:80px 60px;
+}
+.title{
+  font-size:30px;
+  margin-bottom:20px;
+}
+
+/* CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:16px;
+  transition:0.3s;
+  backdrop-filter:blur(10px);
+}
+.card:hover{
+  transform:translateY(-10px);
+  background:rgba(124,58,237,0.2);
+}
+
+/* GALLERY */
+img{
+  width:100%;
+  border-radius:12px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:40px;
+  opacity:0.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="spinner"></div>
+  <p style="margin-top:10px;">Loading MotorHub...</p>
+</div>
+
+<header>
+  <div class="logo">MotorHub 2026</div>
+  <nav>
+    <a href="#about">Про сайт</a>
+    <a href="#brands">Бренди</a>
+    <a href="#gallery">Галерея</a>
+    <a href="#contact">Соцмережі</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>Світ мотоциклів нового покоління</h1>
+    <p>Інформаційний сайт про бренди, моделі та культуру мотоциклів</p>
+    <button class="btn" onclick="downloadCV()">Download CV</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="title">Про сайт</h2>
+  <p>
+    MotorHub — це сучасна інформаційна платформа про мотоцикли.
+    Тут ти знайдеш характеристики, бренди, нові моделі та стиль життя райдерів.
+  </p>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <h2 class="title">Популярні бренди</h2>
+  <div class="grid">
+    <div class="card">Yamaha — надійність та швидкість</div>
+    <div class="card">Honda — легендарна якість</div>
+    <div class="card">Kawasaki — потужність і стиль</div>
+    <div class="card">Lifan — доступні міські мото</div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <h2 class="title">Галерея</h2>
+  <div class="grid">
+    <div class="card"><img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39"></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023"></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1502877338535-766e1452684a"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="title">Соцмережі</h2>
+  <button class="btn" onclick="window.open('https://instagram.com')">Instagram</button>
+  <button class="btn" onclick="window.open('https://youtube.com')">YouTube</button>
+  <button class="btn" onclick="window.open('https://facebook.com')">Facebook</button>
+</section>
+
+<footer>
+  © 2026 MotorHub. All rights reserved.
+</footer>
+
+<script>
+// loader
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    document.getElementById("loader").style.display="none";
+  },1200);
+});
+
+// fake CV download
+function downloadCV(){
+  const text = "MotorHub CV\nCreated: 2026\nSkills: HTML, Design, Motor Content";
+  const blob = new Blob([text], {type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "CV.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
